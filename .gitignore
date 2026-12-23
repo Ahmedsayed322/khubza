@@ -1,0 +1,26 @@
+# Rebuild the standalone offline copy with node build.cjs
+/Khubza.html
+
+# Local development tools and dependencies
+/skills/
+node_modules/
+.cache/
+.playwright-mcp/
+playwright-report/
+test-results/
+coverage/
+
+# Environment files and logs
+.env
+.env.*
+!.env.example
+*.log
+*.tmp
+
+# Editor and operating system files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini

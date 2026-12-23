@@ -1,0 +1,6 @@
+const fs=require('fs')
+let s=fs.readFileSync('index.html','utf8')
+s=s.replace(/<script src="([\w.]+\.js)"><\/script>/g,(_,f)=>'<script>'+fs.readFileSync(f,'utf8')+'\n</script>').replace(/(food.png|khubza-logo.png|[a-z-]+\.webp)/g,(f)=>'data:image/'+f.split('.')[1]+';base64,'+fs.readFileSync(f).toString('base64'))
+for(const m of s.matchAll(/<script>([\s\S]*?)<\/script>/g))new Function(m[1])
+fs.writeFileSync('Khubza.html',s)
+console.log(s.length,s.match(/<section/g).length,s.match(/data:image/g).length)
